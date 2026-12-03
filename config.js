@@ -16,7 +16,7 @@ export const IMC_CLASSIFICATIONS = {
         class: "underweight",
         risk: "Risco Baixo (Possível desnutrição)",
         description: "Pode indicar desnutrição ou outros problemas de saúde. Recomenda-se consultar um profissional de saúde para avaliação nutricional.",
-        color: "text-teal-600"
+        color: "text-sky-600"
     },
     NORMAL: {
         min: 18.5,
