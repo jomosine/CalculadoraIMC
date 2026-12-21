@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de IMC</title>
+    <title>Mota Neto Sistemas Inteligentes — Calculadora de IMC</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(12px);
             }
 
             to {
@@ -23,121 +23,204 @@
         }
 
         .animate-fadeIn {
-            animation: fadeIn 0.5s ease;
+            animation: fadeIn 0.35s ease;
         }
 
-        .font-cursive {
-            font-family: 'Dancing Script', 'Brush Script MT', cursive;
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }
     </style>
 </head>
 
-<body
-    class="min-h-screen bg-gradient-to-br from-blue-900 via-blue-600 to-sky-500 flex items-center justify-center p-5 selection:bg-sky-200 selection:text-blue-950">
-    <main class="bg-white rounded-3xl shadow-2xl p-8 md:p-10 max-w-lg w-full border border-blue-100">
-        <!-- Header -->
-        <header class="text-center mb-8">
-            <p class="text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
+<body class="min-h-screen bg-[#070E1F] text-slate-100 flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+    <!-- Top Navbar -->
+    <nav class="w-full bg-[#081023]/95 backdrop-blur border-b border-slate-800/80 sticky top-0 z-20">
+        <div class="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between">
+            <!-- Referência canto superior esquerdo -->
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-[#0D172E] border-2 border-yellow-400/90 flex items-center justify-center shadow-[0_0_14px_rgba(250,204,21,0.16)] shrink-0">
+                    <span class="text-yellow-400 font-extrabold text-sm tracking-tight">MN</span>
+                </div>
+                <div>
+                    <div class="text-white font-bold text-sm sm:text-base leading-tight">
+                        Mota Neto Sistemas Inteligentes
+                    </div>
+                    <div class="text-yellow-400 text-[11px] font-bold uppercase tracking-widest mt-0.5">
+                        Calculadora de IMC
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicador de padrão -->
+            <div
+                class="hidden sm:inline-flex items-center gap-2 bg-[#0F1A33] border border-slate-700/70 text-slate-300 text-xs font-medium px-3.5 py-1.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Padrão OMS
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-5xl w-full mx-auto px-5 py-7 md:py-10 flex-1">
+        <!-- Cabeçalho compacto (Pregnância) -->
+        <header class="mb-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+                <h1 id="app-title" class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                    Calculadora de IMC
+                </h1>
+                <p id="subtitle" class="text-slate-400 text-sm md:text-base mt-1">
+                    Calcule seu Índice de Massa Corporal e conheça sua classificação
+                </p>
+            </div>
+            <span
+                class="self-start sm:self-auto inline-flex items-center gap-1.5 bg-yellow-400 text-slate-950 text-xs font-bold px-3 py-1 rounded-full shrink-0">
                 Saúde &amp; Bem-Estar
-            </p>
-            <h1 id="app-title" class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-900 to-sky-600 mb-3">
-                Calculadora de IMC
-            </h1>
-            <p id="subtitle" class="text-gray-600 text-lg">
-                Calcule seu Índice de Massa Corporal e conheça sua classificação
-            </p>
+            </span>
         </header>
 
-        <!-- Formulário -->
-        <form id="imc-form" class="space-y-6">
-            <div>
-                <label for="weight" id="weight-label" class="block text-blue-950 font-semibold mb-2 text-base">
-                    Peso (kg)
-                </label>
-                <input type="number" id="weight" placeholder="Ex: 70" step="0.1" min="1" max="500" required
-                    class="w-full px-4 py-3 border-2 border-blue-100 rounded-xl text-lg focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all duration-300">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Coluna Esquerda: Formulário + Resultado -->
+            <div class="lg:col-span-7 space-y-6">
+                <section class="bg-[#0F1A33] border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+                    <form id="imc-form" class="space-y-4" novalidate>
+                        <!-- Inputs lado a lado (Proximidade) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="weight" id="weight-label"
+                                    class="block text-slate-300 font-semibold mb-2 text-sm">
+                                    Peso (kg)
+                                </label>
+                                <input type="number" id="weight" placeholder="Ex: 70" step="0.1" min="1" max="500"
+                                    required
+                                    class="w-full px-4 py-3 bg-[#081023] border border-slate-700/80 rounded-xl text-base text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all duration-200">
+                            </div>
+
+                            <div>
+                                <label for="height" id="height-label"
+                                    class="block text-slate-300 font-semibold mb-2 text-sm">
+                                    Altura (m ou cm)
+                                </label>
+                                <input type="number" id="height" placeholder="Ex: 1.75" step="0.01" min="0.5" max="300"
+                                    required
+                                    class="w-full px-4 py-3 bg-[#081023] border border-slate-700/80 rounded-xl text-base text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all duration-200">
+                            </div>
+                        </div>
+
+                        <!-- Erro inline (Proximidade) -->
+                        <div id="form-error" role="alert"
+                            class="hidden text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-2.5">
+                        </div>
+
+                        <button type="submit" id="calculate-button"
+                            class="w-full bg-[#16A34A] hover:bg-[#22C55E] text-white py-3.5 rounded-xl text-base font-bold shadow-lg shadow-emerald-600/20 hover:shadow-emerald-500/30 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer">
+                            Calcular IMC
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Resultado (Figura-Fundo + Continuidade) -->
+                <section id="result-container"
+                    class="hidden bg-[#0F1A33] border border-slate-800/90 rounded-2xl p-6 text-center shadow-xl transition-all duration-300">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-1.5">
+                        Seu Resultado
+                    </p>
+                    <div id="imc-value" class="text-5xl font-extrabold mb-2">
+                        0.0
+                    </div>
+                    <div id="imc-classification" class="text-xl font-bold mb-6">
+                        Classificação
+                    </div>
+
+                    <!-- Barra Contínua de Escala do IMC (Continuidade) -->
+                    <div class="mb-6 px-1">
+                        <div class="relative pt-4 pb-1">
+                            <!-- Marcador dinâmico -->
+                            <div id="imc-marker"
+                                class="absolute top-0 -translate-x-1/2 flex flex-col items-center transition-all duration-500"
+                                style="left: 50%;">
+                                <div class="w-3 h-3 rounded-full bg-white ring-4 ring-[#0F1A33] shadow-md"></div>
+                            </div>
+                            <!-- Segmentos proporcionais (escala de 14 a 44 = 30 unidades) -->
+                            <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-[#081023] border border-slate-800">
+                                <div class="h-full bg-sky-400" style="width: 15%;" title="Abaixo do peso (&lt; 18,5)"></div>
+                                <div class="h-full bg-emerald-400" style="width: 21.7%;" title="Peso normal (18,5 - 24,9)"></div>
+                                <div class="h-full bg-yellow-400" style="width: 16.7%;" title="Sobrepeso (25,0 - 29,9)"></div>
+                                <div class="h-full bg-orange-400" style="width: 16.7%;" title="Obesidade I (30,0 - 34,9)"></div>
+                                <div class="h-full bg-red-400" style="width: 16.7%;" title="Obesidade II (35,0 - 39,9)"></div>
+                                <div class="h-full bg-red-600" style="width: 13.2%;" title="Obesidade III (&ge; 40,0)"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-slate-500 font-medium mt-1.5 px-0.5">
+                            <span>14</span>
+                            <span>18,5</span>
+                            <span>25</span>
+                            <span>30</span>
+                            <span>35</span>
+                            <span>40+</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#081023] rounded-xl p-4 border border-slate-800/80 text-left">
+                        <div id="risk-title" class="font-bold text-white mb-1.5 text-sm sm:text-base">
+                            Informações sobre o Risco
+                        </div>
+                        <div id="risk-description" class="text-slate-300 text-sm leading-relaxed">
+                            Descrição do risco
+                        </div>
+                    </div>
+                </section>
             </div>
 
-            <div>
-                <label for="height" id="height-label" class="block text-blue-950 font-semibold mb-2 text-base">
-                    Altura (m ou cm)
-                </label>
-                <input type="number" id="height" placeholder="Ex: 1.75" step="0.01" min="0.5" max="300" required
-                    class="w-full px-4 py-3 border-2 border-blue-100 rounded-xl text-lg focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all duration-300">
-            </div>
-
-            <button type="submit" id="calculate-button"
-                class="w-full bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 text-white py-4 rounded-xl text-xl font-bold hover:from-blue-800 hover:via-blue-700 hover:to-sky-600 shadow-lg shadow-blue-700/25 hover:shadow-xl hover:shadow-blue-700/35 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer">
-                Calcular IMC
-            </button>
-        </form>
-
-        <!-- Resultado -->
-        <div id="result-container" class="hidden mt-8 bg-gradient-to-br from-blue-50 to-sky-50/70 rounded-2xl p-6 text-center border border-blue-200">
-            <div id="imc-value" class="text-5xl font-extrabold mb-4">
-                0.0
-            </div>
-            <div id="imc-classification" class="text-xl font-bold mb-5">
-                Classificação
-            </div>
-            <div class="bg-white rounded-xl p-5 mt-5 border border-blue-100 shadow-sm">
-                <div id="risk-title" class="font-bold text-blue-950 mb-3 text-lg">
-                    Informações sobre o Risco
-                </div>
-                <div id="risk-description" class="text-gray-700 leading-relaxed">
-                    Descrição do risco
-                </div>
-            </div>
-        </div>
-
-        <!-- Tabela de Classificação -->
-        <div class="bg-white rounded-2xl p-5 mt-8 border border-blue-100 shadow-sm">
-            <div class="font-bold mb-4 text-blue-950 text-center text-lg flex items-center justify-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-                Tabela de Classificação do IMC
-                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-            </div>
-            <div class="space-y-3">
-                <div class="flex justify-between items-center py-2 border-b border-blue-50 last:border-b-0">
-                    <span class="font-semibold text-sky-600">Abaixo do peso</span>
-                    <span class="text-gray-600 font-medium">Menor que 18,5</span>
-                </div>
-                <div class="flex justify-between items-center py-2 border-b border-blue-50 last:border-b-0 bg-emerald-50/60 px-2 rounded-lg">
-                    <span class="font-bold text-emerald-700 flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        Peso normal
+            <!-- Coluna Direita: Tabela de Classificação (Semelhança e Região Comum) -->
+            <aside class="lg:col-span-5 bg-[#0F1A33] border border-slate-800/90 rounded-2xl p-6 shadow-xl">
+                <div class="font-bold mb-4 text-white text-base flex items-center justify-between">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+                        Tabela de Classificação
                     </span>
-                    <span class="text-emerald-900 font-bold">18,5 - 24,9</span>
+                    <span class="text-xs font-medium text-slate-400">OMS</span>
                 </div>
-                <div class="flex justify-between items-center py-2 border-b border-blue-50 last:border-b-0">
-                    <span class="font-semibold text-yellow-600">Sobrepeso</span>
-                    <span class="text-gray-600 font-medium">25,0 - 29,9</span>
+                <div id="classification-table" class="space-y-2 text-sm">
+                    <div data-class="underweight"
+                        class="classification-row flex justify-between items-center py-2.5 px-3 rounded-xl border border-transparent transition-all duration-200">
+                        <span class="font-semibold text-sky-400">Abaixo do peso</span>
+                        <span class="text-slate-300 font-medium">Menor que 18,5</span>
+                    </div>
+                    <div data-class="normal"
+                        class="classification-row flex justify-between items-center py-2.5 px-3 rounded-xl border border-transparent transition-all duration-200">
+                        <span class="font-semibold text-emerald-400">Peso normal</span>
+                        <span class="text-slate-300 font-medium">18,5 - 24,9</span>
+                    </div>
+                    <div data-class="overweight"
+                        class="classification-row flex justify-between items-center py-2.5 px-3 rounded-xl border border-transparent transition-all duration-200">
+                        <span class="font-semibold text-yellow-400">Sobrepeso</span>
+                        <span class="text-slate-300 font-medium">25,0 - 29,9</span>
+                    </div>
+                    <div data-class="obese-1"
+                        class="classification-row flex justify-between items-center py-2.5 px-3 rounded-xl border border-transparent transition-all duration-200">
+                        <span class="font-semibold text-orange-400">Obesidade Grau I</span>
+                        <span class="text-slate-300 font-medium">30,0 - 34,9</span>
+                    </div>
+                    <div data-class="obese-2"
+                        class="classification-row flex justify-between items-center py-2.5 px-3 rounded-xl border border-transparent transition-all duration-200">
+                        <span class="font-semibold text-red-400">Obesidade Grau II</span>
+                        <span class="text-slate-300 font-medium">35,0 - 39,9</span>
+                    </div>
+                    <div data-class="obese-3"
+                        class="classification-row flex justify-between items-center py-2.5 px-3 rounded-xl border border-transparent transition-all duration-200">
+                        <span class="font-semibold text-red-500">Obesidade Grau III</span>
+                        <span class="text-slate-300 font-medium">Maior que 40,0</span>
+                    </div>
                 </div>
-                <div class="flex justify-between items-center py-2 border-b border-blue-50 last:border-b-0">
-                    <span class="font-semibold text-orange-500">Obesidade Grau I</span>
-                    <span class="text-gray-600 font-medium">30,0 - 34,9</span>
-                </div>
-                <div class="flex justify-between items-center py-2 border-b border-blue-50 last:border-b-0">
-                    <span class="font-semibold text-red-500">Obesidade Grau II</span>
-                    <span class="text-gray-600 font-medium">35,0 - 39,9</span>
-                </div>
-                <div class="flex justify-between items-center py-2 border-b border-blue-50 last:border-b-0">
-                    <span class="font-semibold text-red-700">Obesidade Grau III</span>
-                    <span class="text-gray-600 font-medium">Maior que 40,0</span>
-                </div>
-            </div>
+            </aside>
         </div>
-
-        <!-- Footer -->
-        <footer class="mt-8 pt-5 border-t border-blue-100 text-center">
-            <p class="flex items-baseline justify-center gap-1.5 text-sm text-gray-500">
-                <span class="font-sans font-medium tracking-wide">Powered by</span>
-                <span class="font-cursive text-2xl font-bold text-blue-700">Mota Neto</span>
-            </p>
-        </footer>
     </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
+        Powered by <span class="text-slate-300 font-semibold">Mota Neto Sistemas Inteligentes</span>
+    </footer>
 
     <!-- Scripts -->
     <script src="app.js"></script>
